@@ -1,0 +1,5 @@
+bayes:
+  priors:
+    log_kref_mean: -5.683446
+    log_kref_std: 2.0
+  T_ref_C: 1300.0

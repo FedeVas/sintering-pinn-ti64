@@ -1,0 +1,52 @@
+# Model / training configuration
+random_seed: 42
+
+physics:
+  R: 8.3145
+  rho0: 0.60
+  rho_max: 0.99
+  monotonic_penalty: 10.0
+  residual_penalty: 1.0
+  data_penalty: 1.0
+
+# (не критично для текущего пайплайна; оставляем как есть)
+params_priors:
+  Q_kJmol: 180.0
+  log_eta0: -5.0
+
+# ===== Training for PINN / ODE integration =====
+training:
+  lr: 0.0005
+  epochs: 2000
+  batch_size: 1
+  # СТАБИЛЬНЫЙ фиксированный интегратор, чтобы не ловить "underflow in dt 0.0"
+  ode_solver: rk4            # вместо dopri5
+  rk4_step_size_sec: 2.0     # шаг RK4; можно 2.0–5.0 с. 2.0 — точнее, 5.0 — быстрее
+
+  # Параметры для dopri5 оставляем на будущее (если решишь вернуться)
+  rtol: 1e-5
+  atol: 1e-7
+  ode_dt_max: 1.0
+
+# ===== Bayesian identification (fast_kref) =====
+bayes:
+  method: "svi"          # быстро и даёт постериор; MAP можно включать точечно для проверки
+  solver: "euler"        # явный Эйлер на сетке наблюдений (максимально быстрый)
+  max_points: 130        # у тебя ~130 узлов — берём все
+  T_ref_C: 1300          # опорная температура для log_kref
+
+  # Аккуратные (умеренно узкие) априоры.
+  # Если после конвертации осей ещё не калибровал log_kref, можно так стартовать;
+  # затем подставить значение из scripts/calibrate_log_kref.py.
+  priors:
+    log_kref_mean: -5.60   # центр (при необходимости смести на -5.4 / -5.2)
+    log_kref_std:  0.40    # сузили, чтобы не расползалось
+    n_mean: 2.0
+    n_std:  0.25
+    Q_mean_kJ: 170
+    Q_std_kJ:  8           # сузили до 8 кДж/моль
+    sigma_log_mean: -3.5   # медиана шума ~ 0.03
+    sigma_log_std:  0.25   # сузили, чтобы модель не «пряталась» в σ
+
+  svi_num_steps: 3000
+  svi_num_draws: 600

@@ -1,0 +1,4 @@
+sample_id,material,process_route,T_profile_type,t_sec,T_C,pressure_MPa,atmosphere,rho_rel,shrinkage_lin_pct,stage_label,source,notes
+ex1,Ti-6Al-4V,MBJ_sintering,isothermal,0,900,0,Ar,0.60,,early,"Example synthetic",start
+ex1,Ti-6Al-4V,MBJ_sintering,isothermal,600,900,0,Ar,0.66,,early,"Example synthetic",""
+ex1,Ti-6Al-4V,MBJ_sintering,isothermal,1200,900,0,Ar,0.72,,middle,"Example synthetic",""

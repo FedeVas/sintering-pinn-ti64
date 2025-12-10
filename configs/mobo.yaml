@@ -1,0 +1,18 @@
+# Multi-objective BO config (BoTorch)
+search_space:
+  T_max_C: [900, 1400]
+  hold_min: [0, 180]
+  pressure_MPa: [0, 50]
+objectives:
+  - name: density_final
+    direction: max
+  - name: shrinkage_lin
+    direction: min
+  - name: cycle_time_min
+    direction: min
+constraints:
+  - name: T_max_C
+    type: upper
+    value: 1350
+initial_points: 12
+iterations: 20
