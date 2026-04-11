@@ -1,0 +1,5 @@
+powder_id,supplier,D10_um,D50_um,D90_um,apparent_density_pctPFD_mean,apparent_density_pctPFD_sd,tap_density_pctPFD_mean,tap_density_pctPFD_sd
+A,TLS,5.0,13.6,28.3,35.2,0.3,61.7,1.2
+B,TLS,8.6,19.3,30.6,39.3,0.3,58.3,1.5
+C,TLS,11.0,26.5,44.6,50.5,0.6,64.2,2.2
+D,AP&C,9.8,27.2,42.3,59.4,0.3,68.5,0.5

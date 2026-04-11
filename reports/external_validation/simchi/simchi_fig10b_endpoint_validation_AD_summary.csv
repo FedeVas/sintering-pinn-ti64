@@ -1,0 +1,3 @@
+curve_id,rho0_eff_used,delta_source,mae_density_pctPFD,rmse_density_pctPFD,coverage90_frac,n_points
+A,0.528,0.48,0.9407166447039956,1.4240694896835475,0.06060606060606061,33
+D,0.525,0.48,1.2733859709569089,1.373612645741526,0.0,34

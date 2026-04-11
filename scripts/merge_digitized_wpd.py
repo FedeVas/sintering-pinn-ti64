@@ -6,36 +6,30 @@ from __future__ import annotations
 import argparse, pandas as pd, numpy as np
 from pathlib import Path
 
-def read_wpd_xy(fp: str, sep: str|None, decimal: str|None):
-    tries = []
-    if sep is None and decimal is None:
-        tries = [
-            dict(sep=None, engine='python', decimal='.'),
-            dict(sep=';', decimal=','),
-            dict(sep=',', decimal='.'),
-        ]
-    else:
-        tries = [dict(sep=sep, decimal=decimal if decimal else '.')]
-    last_err = None
-    for kw in tries:
-        try:
-            df = pd.read_csv(fp, **kw)
-            for a,b in [('X','Y'), ('x','y'), ('Time','Value'), ('t','y'), ('time','value'), ('time','y'), ('X Data','Y Data')]:
-                if a in df.columns and b in df.columns:
-                    x = pd.to_numeric(df[a], errors='coerce').values
-                    y = pd.to_numeric(df[b], errors='coerce').values
-                    if np.isfinite(x).sum()>1 and np.isfinite(y).sum()>1:
-                        return x, y
-            num_cols = [c for c in df.columns if pd.api.types.is_numeric_dtype(df[c])]
-            if len(num_cols) >= 2:
-                x = pd.to_numeric(df[num_cols[0]], errors='coerce').values
-                y = pd.to_numeric(df[num_cols[1]], errors='coerce').values
-                if np.isfinite(x).sum()>1 and np.isfinite(y).sum()>1:
-                    return x, y
-        except Exception as e:
-            last_err = e
-            continue
-    raise RuntimeError(f"Could not parse XY from {fp}. Last error: {last_err}")
+def read_wpd_xy(fp: str, sep: str | None, decimal: str | None):
+    # читаем CSV БЕЗ заголовка
+    try:
+        df = pd.read_csv(fp, sep=sep, decimal=decimal, header=None)
+    except Exception as e:
+        raise RuntimeError(f"Could not read {fp}: {e}")
+
+    if df.shape[1] < 2:
+        raise RuntimeError(
+            f"Could not parse XY from {fp}: expected at least 2 columns, got {df.shape[1]}"
+        )
+
+    df = df.iloc[:, :2].copy()
+    df.columns = ["X", "Y"]
+
+    df["X"] = pd.to_numeric(df["X"], errors="coerce")
+    df["Y"] = pd.to_numeric(df["Y"], errors="coerce")
+
+    df = df.dropna(subset=["X", "Y"])
+
+    x = df["X"].to_numpy(dtype=float)
+    y = df["Y"].to_numpy(dtype=float)
+
+    return x, y
 
 def _convert_time_to_sec(x, unit: str):
     unit = (unit or 'auto').lower()

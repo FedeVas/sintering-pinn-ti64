@@ -1,0 +1,3 @@
+scenario,rho0_mix_used,mae_density_pctPFD,rmse_density_pctPFD,n_points
+mix_hump_table2,0.652,1.2124502931436805,1.2910415413518657,32
+mix_normal_table2,0.618,1.2574064779670637,1.3411984774084316,32

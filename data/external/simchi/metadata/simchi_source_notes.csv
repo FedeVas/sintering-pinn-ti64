@@ -1,0 +1,3 @@
+dataset_id,material,process_route,atmosphere,T_hold_C,hold_duration_min,heating_rate_primary_C_per_min,heating_rate_alternative_C_per_min,cooling_rate_C_per_min,note
+simchi_2023_fig4a,Ti-6Al-4V,3D binder jetting,Ar 0.1 bar,1350.0,240.0,10.0,5.0,10.0,Use 10 C/min as primary for Fig.4a because figure caption and Table 3 state 10 C/min; section 2.4.3 contains an internal 5/10 inconsistency.
+simchi_2023_batch_sintering,Ti-6Al-4V,3D binder jetting,Ar 0.1 bar,,180.0,5.0,,10.0,"Batch sintering for Fig.10b: de-binding 3 C/min to 550 C, hold 60 min; sintering 5 C/min to 1000-1360 C, hold 60-240 min depending on experiment."

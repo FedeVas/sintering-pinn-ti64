@@ -1,0 +1,9 @@
+property,unit,binder_jetting_mean,binder_jetting_sd,astm_f2885_11_standard
+Density,%PFD,96.0,0.4,98
+Linear shrinkage,%,14.2,0.2,12 to 15
+Yield strength,MPa,869.0,22.0,>830
+Tensile strength,MPa,957.0,15.0,>900
+Elongation,%,6.0,2.0,>10
+C,ppm,1465.0,187.0,<800
+O,ppm,2742.0,105.0,<2000
+N,ppm,352.0,81.0,<500

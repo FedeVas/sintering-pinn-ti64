@@ -1,0 +1,5 @@
+powder_id,Ts_C,Tmax_C,eps_at_Tmax_pct,eps_nonisothermal_pct,eps_isothermal_pct
+A,789,1068,10.1,16.4,1.3
+B,802,1095,9.4,15.7,1.4
+C,803,990,4.8,14.4,1.9
+D,796,1036,7.5,16.0,1.7
