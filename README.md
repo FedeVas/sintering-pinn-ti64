@@ -172,15 +172,6 @@ python scripts\pareto_select.py ^
 
 ---
 
-## Troubleshooting
-
-- **`AssertionError: t must be strictly increasing`** — прогоните `fix_strict_time.py` с `--eps_min 0.05…0.2`.
-- **`underflow in dt 0.0` (dopri5)** — используйте RK4/Эйлер или предварительно выровняйте шаг по времени (см. выше).
-- **Странные α(T)** — убедитесь, что скрипт `alpha_from_cooling_fit.py` запускается с `--min_dT >= 0.5` и корректным `--decimal ","`.
-- **UTF‑8 в YAML** (Windows): сохраните `configs/model.yaml` в UTF‑8 без BOM (иначе возможен `UnicodeDecodeError: cp1251`).
-
----
-
 ## Migration / what was removed
 
 To keep the repository focused, the following historical prototypes were removed:
@@ -190,14 +181,8 @@ To keep the repository focused, the following historical prototypes were removed
 - legacy inference runners under `src/inference/*_fast*.py`, `*_rk4.py`, `*_safe.py`, `mobo_botorch.py`.
 If you still need any of these, place them in `experiments/_legacy/` outside of the main pipeline.
 
----
-
-## Contributing / License
-
-If this is a course project, keep the repo **public read‑only** and add your advisor as a collaborator.  
-Choose a license (MIT/BSD‑3/Apache‑2) as appropriate for your case.
 
 ---
 
-## Citation (optional)
-> Author(s), *Physics‑informed calibration of sintering kinetics for MBJ Ti‑6Al‑4V with Bayesian uncertainty*, 2025.
+## Citation
+> Author(s), *Physics‑informed calibration of sintering kinetics for MBJ Ti‑6Al‑4V with Bayesian uncertainty*, 2026.
